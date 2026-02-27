@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emerald Horizon | AI House Price Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <div class="logo">
+                <span class="icon">🏠</span>
+                <h1>Emerald <span>Horizon</span></h1>
+            </div>
+            <p class="subtitle">Advanced Machine Learning for Real Estate Valuation</p>
+        </header>
+
+        <section class="predictor-card">
+            <div class="card-glass">
+                <form id="prediction-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="MedInc">Median Income ($10k)</label>
+                            <input type="number" id="MedInc" name="MedInc" step="0.01" value="3.5" required>
+                            <span class="hint">E.g., 3.5 = $35,000</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="HouseAge">Median House Age</label>
+                            <input type="number" id="HouseAge" name="HouseAge" step="1" value="25" required>
+                            <span class="hint">Years since construction</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="AveRooms">Avg. Rooms</label>
+                            <input type="number" id="AveRooms" name="AveRooms" step="0.1" value="5" required>
+                            <span class="hint">Rooms per household</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="AveBedrms">Avg. Bedrooms</label>
+                            <input type="number" id="AveBedrms" name="AveBedrms" step="0.1" value="1" required>
+                            <span class="hint">Bedrooms per household</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="Population">Population</label>
+                            <input type="number" id="Population" name="Population" step="1" value="1000" required>
+                            <span class="hint">Block group population</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="AveOccup">Avg. Occupation</label>
+                            <input type="number" id="AveOccup" name="AveOccup" step="0.1" value="3" required>
+                            <span class="hint">Members per household</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="Latitude">Latitude</label>
+                            <input type="number" id="Latitude" name="Latitude" step="0.001" value="34.05" required>
+                            <span class="hint">Numerical latitude</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="Longitude">Longitude</label>
+                            <input type="number" id="Longitude" name="Longitude" step="0.001" value="-118.24" required>
+                            <span class="hint">Numerical longitude</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="predict-btn" class="primary-btn">
+                        <span>Calculate Valuation</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+
+                <div id="result-container" class="result-container hidden">
+                    <h3>Estimated Market Value</h3>
+                    <div class="price-display">
+                        <span id="predicted-price">$0.00</span>
+                    </div>
+                    <p class="confidence">Powered by Random Forest Regressor</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
